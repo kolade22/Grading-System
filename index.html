@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grading System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Grading System</h1>
+      <div class="input-group">
+        <label for="grade-input">Enter Score (0-100)</label>
+        <input
+          type="number"
+          id="grade-input"
+          min="0"
+          max="100"
+          placeholder="Enter score..."
+        />
+      </div>
+      <button class="btn" onclick="findGrade()">Get Grade</button>
+      <div id="result"></div>
+    </div>
+  </body>
+</html>
+<script>
+  function findGrade() {
+    let grade = Number(document.getElementById("grade-input").value);
+    let result = document.getElementById("result");
+
+    switch (true) {
+      case grade <= 100 && grade >= 80:
+        result.className = "success";
+        result.innerHTML = "✅🎓 The grade is A";
+        break;
+      case grade <= 79 && grade >= 70:
+        result.className = "success";
+        result.innerHTML = "✅ The grade is B";
+        break;
+      case grade <= 69 && grade >= 60:
+        result.className = "success";
+        result.innerHTML = "✅ The grade is C";
+        break;
+      case grade <= 59 && grade >= 50:
+        result.className = "success";
+        result.innerHTML = "🅿️ The grade is D";
+        break;
+      case grade <= 49 && grade >= 0:
+        result.className = "error";
+        result.innerHTML = "❌ The grade is F";
+        break;
+      default:
+        result.className = "error";
+        result.innerHTML = "❌ Score must be between 0 and 100";
+    }
+  }
+</script>
